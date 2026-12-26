@@ -3,6 +3,8 @@ import { PrismaClient, UserRole } from "../lib/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcryptjs";
 
+import { readAdminCredentials } from "../scripts/admin-credentials";
+
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
@@ -535,15 +537,18 @@ const REAL_RESORTS: RealResortSeed[] = [
 ];
 
 async function main() {
+  const { email: adminEmail, password: adminPassword } = readAdminCredentials();
+
   console.log("Seeding admin user...");
 
-  const passwordHash = await bcrypt.hash("Password123!", 10);
+  const passwordHash = await bcrypt.hash(adminPassword, 10);
 
   const admin = await prisma.user.upsert({
-    where: { email: "admin@vayora.mn" },
+    where: { email: adminEmail },
+    // An existing admin keeps their password; use `npm run admin:reset-password` to change it.
     update: {},
     create: {
-      email: "admin@vayora.mn",
+      email: adminEmail,
       name: "Админ",
       password: passwordHash,
       role: UserRole.ADMIN,
@@ -669,8 +674,6 @@ async function main() {
   }
 
   console.log("Seed complete.");
-  console.log("Login account (password: Password123!):");
-  console.log("  admin@vayora.mn (admin)");
 }
 
 main()
