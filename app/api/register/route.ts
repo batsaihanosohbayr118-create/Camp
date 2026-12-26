@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import bcrypt from "bcryptjs";
 
 import { prisma } from "@/lib/db/prisma";
+import { RATE_LIMITS, consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { registerSchema } from "@/lib/validations/auth";
 import { LOCALES, DEFAULT_LOCALE, type Locale } from "@/i18n/request";
 
@@ -24,6 +25,10 @@ export async function POST(request: Request) {
       { error: t("invalidData") },
       { status: 400 }
     );
+  }
+
+  if (!(await consumeRateLimit(RATE_LIMITS.registerIp, getClientIp(request.headers)))) {
+    return NextResponse.json({ error: t("tooManyAttempts") }, { status: 429 });
   }
 
   const {

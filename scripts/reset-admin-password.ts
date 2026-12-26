@@ -25,7 +25,11 @@ async function main() {
 
     await prisma.user.update({
       where: { id: user.id },
-      data: { password: await bcrypt.hash(password, 10) },
+      data: {
+        password: await bcrypt.hash(password, 10),
+        // Ends every session opened with the old password.
+        sessionVersion: { increment: 1 },
+      },
     });
     console.log(`Password updated for ${email}.`);
   } finally {

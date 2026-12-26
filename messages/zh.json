@@ -191,6 +191,7 @@
     "photosOf": "{name} 的照片"
   },
   "LoginForm": {
+    "tooManyAttempts": "尝试次数过多，请稍后再试。",
     "email": "邮箱",
     "password": "密码",
     "forgotPassword": "忘记密码？",
@@ -224,6 +225,8 @@
     "travelInterestsPlaceholder": "例如：自然风光、骑马"
   },
   "ForgotPasswordForm": {
+    "tooManyAttempts": "尝试次数过多，请稍后再试。",
+    "invalidEmail": "邮箱地址无效",
     "email": "邮箱",
     "sentMessage": "如果该邮箱已注册，密码重置链接已发送。",
     "sending": "正在发送…",
@@ -534,6 +537,7 @@
     "resortsOnMap": "地图上共有 {count} 家度假村"
   },
   "RegisterApi": {
+    "tooManyAttempts": "尝试次数过多，请稍后再试。",
     "invalidData": "数据无效",
     "emailTaken": "该邮箱已被注册"
   },

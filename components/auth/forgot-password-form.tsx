@@ -25,6 +25,7 @@ export function ForgotPasswordForm() {
   const t = useTranslations("ForgotPasswordForm");
   const [isPending, startTransition] = useTransition();
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const form = useForm<ForgotPasswordInput>({
     resolver: zodResolver(forgotPasswordSchema),
@@ -33,7 +34,12 @@ export function ForgotPasswordForm() {
 
   function onSubmit(values: ForgotPasswordInput) {
     startTransition(async () => {
-      await requestPasswordReset(values.email);
+      setError(null);
+      const result = await requestPasswordReset(values.email);
+      if (!result.ok) {
+        setError(t(result.error === "RATE_LIMITED" ? "tooManyAttempts" : "invalidEmail"));
+        return;
+      }
       setSent(true);
     });
   }
@@ -69,6 +75,8 @@ export function ForgotPasswordForm() {
             </FormItem>
           )}
         />
+        {error && <p className="text-sm text-destructive">{error}</p>}
+
         <Button type="submit" size="lg" className="w-full rounded-xl" disabled={isPending}>
           {isPending ? t("sending") : t("submit")}
         </Button>

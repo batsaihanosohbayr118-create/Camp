@@ -42,7 +42,9 @@ export function LoginForm() {
     setLoading(false);
 
     if (result?.error) {
-      setError(t("invalidCredentials"));
+      setError(
+        t(result.code === "rate_limited" ? "tooManyAttempts" : "invalidCredentials")
+      );
       return;
     }
 

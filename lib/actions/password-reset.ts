@@ -1,6 +1,7 @@
 "use server";
 
 import crypto from "node:crypto";
+import { headers } from "next/headers";
 import bcrypt from "bcryptjs";
 
 import { prisma } from "@/lib/db/prisma";
@@ -9,14 +10,22 @@ import {
   resetPasswordSchema,
 } from "@/lib/validations/auth";
 import { sendPasswordResetEmail } from "@/lib/email";
+import { RATE_LIMITS, consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const TOKEN_TTL_MS = 60 * 60 * 1000;
 
 export async function requestPasswordReset(email: string) {
   const parsed = forgotPasswordSchema.safeParse({ email });
   if (!parsed.success) {
-    return { ok: false as const, error: "И-мэйл хаяг буруу байна" };
+    return { ok: false as const, error: "INVALID_EMAIL" as const };
   }
+
+  // Checked before the lookup, so it doesn't reveal whether the email is registered.
+  const ip = getClientIp(await headers());
+  const allowed =
+    (await consumeRateLimit(RATE_LIMITS.resetIp, ip)) &&
+    (await consumeRateLimit(RATE_LIMITS.resetEmail, email));
+  if (!allowed) return { ok: false as const, error: "RATE_LIMITED" as const };
 
   const user = await prisma.user.findUnique({ where: { email } });
   // Always report success to avoid leaking which emails are registered.
@@ -61,14 +70,14 @@ export async function resetPassword(
 
   const hashed = await bcrypt.hash(password, 10);
 
-  await prisma.user.update({
-    where: { email },
-    data: { password: hashed },
-  });
-
-  await prisma.verificationToken.delete({
-    where: { identifier_token: { identifier: email, token } },
-  });
+  // Also ends existing sessions and cancels any other reset links.
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { email },
+      data: { password: hashed, sessionVersion: { increment: 1 } },
+    }),
+    prisma.verificationToken.deleteMany({ where: { identifier: email } }),
+  ]);
 
   return { ok: true as const };
 }

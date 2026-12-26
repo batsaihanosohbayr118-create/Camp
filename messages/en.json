@@ -191,6 +191,7 @@
     "photosOf": "{name} photos"
   },
   "LoginForm": {
+    "tooManyAttempts": "Too many attempts. Please wait a while and try again.",
     "email": "Email",
     "password": "Password",
     "forgotPassword": "Forgot?",
@@ -224,6 +225,8 @@
     "travelInterestsPlaceholder": "E.g. nature, horse riding"
   },
   "ForgotPasswordForm": {
+    "tooManyAttempts": "Too many attempts. Please wait a while and try again.",
+    "invalidEmail": "Invalid email address",
     "email": "Email",
     "sentMessage": "If that email is registered, a password reset link has been sent.",
     "sending": "Sending...",
@@ -534,6 +537,7 @@
     "resortsOnMap": "{count, plural, one {# resort on the map} other {# resorts on the map}}"
   },
   "RegisterApi": {
+    "tooManyAttempts": "Too many attempts. Please wait a while and try again.",
     "invalidData": "Invalid data",
     "emailTaken": "An account with this email already exists"
   },
