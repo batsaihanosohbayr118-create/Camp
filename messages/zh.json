@@ -425,6 +425,8 @@
     "accommodationsTitle": "住宿选择"
   },
   "ResortForm": {
+    "autoTranslatePlaceholder": "留空则自动翻译",
+    "translationFailed": "已保存，但自动翻译失败。",
     "importFromUrl": "从官方网站导入",
     "importFromUrlPlaceholder": "https://example.com",
     "importFromUrlHint": "粘贴度假村官网链接，即可自动填充名称、简介、电话、邮箱和图片。请核实导入的信息并按需修改。",
@@ -435,9 +437,7 @@
     "name": "名称",
     "namePlaceholder": "特日勒吉度假村",
     "nameEn": "名称（英文）",
-    "nameEnPlaceholder": "Terelj Resort",
     "nameZh": "名称（中文）",
-    "nameZhPlaceholder": "特勒尔吉度假村",
     "description": "简介",
     "descriptionEn": "简介（英文）",
     "descriptionZh": "简介（中文）",
@@ -466,6 +466,8 @@
     "save": "保存"
   },
   "AccommodationManager": {
+    "autoTranslatePlaceholder": "留空则自动翻译",
+    "translationFailed": "已保存，但自动翻译失败。",
     "added": "住宿已添加",
     "confirmDelete": "确定要删除此住宿吗？",
     "deleted": "住宿已删除",

@@ -425,6 +425,8 @@
     "accommodationsTitle": "Accommodations"
   },
   "ResortForm": {
+    "autoTranslatePlaceholder": "Leave blank to translate automatically",
+    "translationFailed": "Saved, but automatic translation failed.",
     "importFromUrl": "Import from official website",
     "importFromUrlPlaceholder": "https://example.com",
     "importFromUrlHint": "Paste the resort's website URL to auto-fill the name, description, phone, email, and images. Review the imported data and edit as needed.",
@@ -435,9 +437,7 @@
     "name": "Name",
     "namePlaceholder": "Terelj Resort",
     "nameEn": "Name (English)",
-    "nameEnPlaceholder": "Terelj Resort",
     "nameZh": "Name (Chinese)",
-    "nameZhPlaceholder": "特勒尔吉度假村",
     "description": "Description",
     "descriptionEn": "Description (English)",
     "descriptionZh": "Description (Chinese)",
@@ -466,6 +466,8 @@
     "save": "Save"
   },
   "AccommodationManager": {
+    "autoTranslatePlaceholder": "Leave blank to translate automatically",
+    "translationFailed": "Saved, but automatic translation failed.",
     "added": "Accommodation added",
     "confirmDelete": "Delete this accommodation?",
     "deleted": "Accommodation deleted",

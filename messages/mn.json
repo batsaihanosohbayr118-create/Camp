@@ -425,6 +425,8 @@
     "accommodationsTitle": "Байрны сонголт"
   },
   "ResortForm": {
+    "autoTranslatePlaceholder": "Хоосон орхивол автоматаар орчуулна",
+    "translationFailed": "Хадгалсан боловч автомат орчуулга амжилтгүй боллоо.",
     "importFromUrl": "Албан ёсны вэбсайтаас татах",
     "importFromUrlPlaceholder": "https://example.mn",
     "importFromUrlHint": "Амралтын газрын вэбсайтын холбоосыг оруулбал нэр, тайлбар, утас, и-мэйл, зураг зэргийг автоматаар татаж бөглөнө. Татсан мэдээллийг шалгаж, шаардлагатай бол засаарай.",
@@ -435,9 +437,7 @@
     "name": "Нэр",
     "namePlaceholder": "Тэрэлж Ресорт",
     "nameEn": "Нэр (англи)",
-    "nameEnPlaceholder": "Terelj Resort",
     "nameZh": "Нэр (хятад)",
-    "nameZhPlaceholder": "特勒尔吉度假村",
     "description": "Тайлбар",
     "descriptionEn": "Тайлбар (англи)",
     "descriptionZh": "Тайлбар (хятад)",
@@ -466,6 +466,8 @@
     "save": "Хадгалах"
   },
   "AccommodationManager": {
+    "autoTranslatePlaceholder": "Хоосон орхивол автоматаар орчуулна",
+    "translationFailed": "Хадгалсан боловч автомат орчуулга амжилтгүй боллоо.",
     "added": "Байрны сонголт нэмэгдлээ",
     "confirmDelete": "Энэ байрны сонголтыг устгах уу?",
     "deleted": "Байрны сонголт устгагдлаа",

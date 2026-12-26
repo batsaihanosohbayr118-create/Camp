@@ -170,6 +170,7 @@ export function ResortForm({
       }
 
       toast.success(mode === "create" ? t("created") : t("saved"));
+      if (!result.translated) toast.warning(t("translationFailed"));
       router.push("/admin/resorts");
       router.refresh();
     });
@@ -221,7 +222,7 @@ export function ResortForm({
               <FormItem className="sm:col-span-2">
                 <FormLabel>{t("nameEn")}</FormLabel>
                 <FormControl>
-                  <Input placeholder={t("nameEnPlaceholder")} {...field} />
+                  <Input placeholder={t("autoTranslatePlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -235,7 +236,7 @@ export function ResortForm({
               <FormItem className="sm:col-span-2">
                 <FormLabel>{t("nameZh")}</FormLabel>
                 <FormControl>
-                  <Input placeholder={t("nameZhPlaceholder")} {...field} />
+                  <Input placeholder={t("autoTranslatePlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -263,7 +264,7 @@ export function ResortForm({
               <FormItem className="sm:col-span-2">
                 <FormLabel>{t("descriptionEn")}</FormLabel>
                 <FormControl>
-                  <Textarea rows={5} {...field} />
+                  <Textarea rows={5} placeholder={t("autoTranslatePlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -277,7 +278,7 @@ export function ResortForm({
               <FormItem className="sm:col-span-2">
                 <FormLabel>{t("descriptionZh")}</FormLabel>
                 <FormControl>
-                  <Textarea rows={5} {...field} />
+                  <Textarea rows={5} placeholder={t("autoTranslatePlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -330,7 +331,7 @@ export function ResortForm({
               <FormItem className="sm:col-span-2">
                 <FormLabel>{t("addressEn")}</FormLabel>
                 <FormControl>
-                  <Input {...field} />
+                  <Input placeholder={t("autoTranslatePlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -343,7 +344,7 @@ export function ResortForm({
               <FormItem className="sm:col-span-2">
                 <FormLabel>{t("addressZh")}</FormLabel>
                 <FormControl>
-                  <Input {...field} />
+                  <Input placeholder={t("autoTranslatePlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

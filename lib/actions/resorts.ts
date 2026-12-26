@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth/auth";
 import { prisma } from "@/lib/db/prisma";
 import { slugify } from "@/lib/slugify";
+import { resolveResortTranslations } from "@/lib/translate";
 import { resortFormSchema, type ResortFormInput } from "@/lib/validations/resort";
 
 async function requireAdmin() {
@@ -39,21 +40,17 @@ export async function createResort(input: ResortFormInput) {
   }
   const data = parsed.data;
   const slug = await uniqueSlug(data.name);
+  const translations = await resolveResortTranslations(data);
 
   const resort = await prisma.resort.create({
     data: {
       name: data.name,
-      nameEn: data.nameEn || null,
-      nameZh: data.nameZh || null,
+      ...translations,
       slug,
       description: data.description,
-      descriptionEn: data.descriptionEn || null,
-      descriptionZh: data.descriptionZh || null,
       province: data.province,
       district: data.district,
       address: data.address,
-      addressEn: data.addressEn || null,
-      addressZh: data.addressZh || null,
       latitude: data.latitude,
       longitude: data.longitude,
       phone: data.phone || null,
@@ -80,7 +77,11 @@ export async function createResort(input: ResortFormInput) {
   });
 
   revalidatePath("/admin/resorts");
-  return { ok: true as const, resortId: resort.id };
+  return {
+    ok: true as const,
+    resortId: resort.id,
+    translated: Object.values(translations).every(Boolean),
+  };
 }
 
 export async function updateResort(resortId: string, input: ResortFormInput) {
@@ -97,6 +98,7 @@ export async function updateResort(resortId: string, input: ResortFormInput) {
   const data = parsed.data;
   const slug =
     data.name === existing.name ? existing.slug : await uniqueSlug(data.name, resortId);
+  const translations = await resolveResortTranslations(data, existing);
 
   await prisma.resortImage.deleteMany({ where: { resortId } });
   await prisma.resortAmenity.deleteMany({ where: { resortId } });
@@ -105,17 +107,12 @@ export async function updateResort(resortId: string, input: ResortFormInput) {
     where: { id: resortId },
     data: {
       name: data.name,
-      nameEn: data.nameEn || null,
-      nameZh: data.nameZh || null,
+      ...translations,
       slug,
       description: data.description,
-      descriptionEn: data.descriptionEn || null,
-      descriptionZh: data.descriptionZh || null,
       province: data.province,
       district: data.district,
       address: data.address,
-      addressEn: data.addressEn || null,
-      addressZh: data.addressZh || null,
       latitude: data.latitude,
       longitude: data.longitude,
       phone: data.phone || null,
@@ -141,7 +138,11 @@ export async function updateResort(resortId: string, input: ResortFormInput) {
 
   revalidatePath("/admin/resorts");
   revalidatePath(`/resorts/${slug}`);
-  return { ok: true as const, slug };
+  return {
+    ok: true as const,
+    slug,
+    translated: Object.values(translations).every(Boolean),
+  };
 }
 
 export async function deleteResort(resortId: string) {

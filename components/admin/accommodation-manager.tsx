@@ -130,6 +130,7 @@ export function AccommodationManager({
       });
       if (result.ok) {
         toast.success(t("added"));
+        if (!result.translated) toast.warning(t("translationFailed"));
         resetForm();
         router.refresh();
       } else {
@@ -215,11 +216,19 @@ export function AccommodationManager({
             </div>
             <div className="space-y-1.5">
               <Label>{t("nameEn")}</Label>
-              <Input value={nameEn} onChange={(e) => setNameEn(e.target.value)} />
+              <Input
+                value={nameEn}
+                onChange={(e) => setNameEn(e.target.value)}
+                placeholder={t("autoTranslatePlaceholder")}
+              />
             </div>
             <div className="space-y-1.5">
               <Label>{t("nameZh")}</Label>
-              <Input value={nameZh} onChange={(e) => setNameZh(e.target.value)} />
+              <Input
+                value={nameZh}
+                onChange={(e) => setNameZh(e.target.value)}
+                placeholder={t("autoTranslatePlaceholder")}
+              />
             </div>
             <div className="space-y-1.5">
               <Label>{t("capacity")}</Label>
@@ -250,7 +259,7 @@ export function AccommodationManager({
               <Input
                 value={facilitiesEn}
                 onChange={(e) => setFacilitiesEn(e.target.value)}
-                placeholder={t("facilitiesPlaceholder")}
+                placeholder={t("autoTranslatePlaceholder")}
               />
             </div>
             <div className="space-y-1.5 sm:col-span-2">
@@ -258,7 +267,7 @@ export function AccommodationManager({
               <Input
                 value={facilitiesZh}
                 onChange={(e) => setFacilitiesZh(e.target.value)}
-                placeholder={t("facilitiesPlaceholder")}
+                placeholder={t("autoTranslatePlaceholder")}
               />
             </div>
             <div className="space-y-1.5 sm:col-span-2">

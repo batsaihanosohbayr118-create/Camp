@@ -9,6 +9,7 @@ import {
   type AccommodationFormInput,
 } from "@/lib/validations/resort";
 import { recalcResortPriceFrom } from "@/lib/actions/resorts";
+import { resolveAccommodationTranslations } from "@/lib/translate";
 
 async function canManageResorts() {
   const session = await auth();
@@ -27,20 +28,27 @@ export async function createAccommodation(
     return { ok: false as const, error: parsed.error.issues[0]?.message ?? "Буруу өгөгдөл" };
   }
 
-  const { imageUrls, nameEn, nameZh, ...accommodationData } = parsed.data;
+  const { imageUrls, ...accommodationData } = parsed.data;
+  const translations = await resolveAccommodationTranslations(accommodationData);
+
   await prisma.accommodation.create({
     data: {
       resortId,
       ...accommodationData,
-      nameEn: nameEn || null,
-      nameZh: nameZh || null,
+      ...translations,
       images: imageUrls,
     },
   });
   await recalcResortPriceFrom(resortId);
 
   revalidatePath(`/admin/resorts/${resortId}/edit`);
-  return { ok: true as const };
+  return {
+    ok: true as const,
+    translated:
+      !!(translations.nameEn && translations.nameZh) &&
+      (accommodationData.facilities.length === 0 ||
+        (translations.facilitiesEn.length > 0 && translations.facilitiesZh.length > 0)),
+  };
 }
 
 export async function deleteAccommodation(resortId: string, accommodationId: string) {
