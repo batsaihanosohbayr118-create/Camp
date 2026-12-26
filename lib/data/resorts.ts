@@ -156,19 +156,21 @@ function buildWhere(filters: ResortFilters): Prisma.ResortWhereInput {
   };
 }
 
-function buildOrderBy(sort?: SortOption): Prisma.ResortOrderByWithRelationInput {
+// Ends with the unique id so that ties keep one order across pages; otherwise a
+// resort can repeat on one page and be missing from another.
+function buildOrderBy(sort?: SortOption): Prisma.ResortOrderByWithRelationInput[] {
   switch (sort) {
     case "rating":
-      return { rating: "desc" };
+      return [{ rating: "desc" }, { id: "asc" }];
     case "price_asc":
-      return { priceFrom: "asc" };
+      return [{ priceFrom: "asc" }, { id: "asc" }];
     case "price_desc":
-      return { priceFrom: "desc" };
+      return [{ priceFrom: "desc" }, { id: "asc" }];
     case "distance":
-      return { distanceFromUbKm: "asc" };
+      return [{ distanceFromUbKm: "asc" }, { id: "asc" }];
     case "popular":
     default:
-      return { reviewCount: "desc" };
+      return [{ reviewCount: "desc" }, { id: "asc" }];
   }
 }
 
