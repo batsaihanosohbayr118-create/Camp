@@ -6,7 +6,14 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrismaClient() {
-  const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+  const adapter = new PrismaPg({
+    connectionString: process.env.DATABASE_URL,
+    // Local development uses the remote database, where opening a connection
+    // takes seconds, so keep idle ones instead of dropping them after 10s.
+    ...(process.env.NODE_ENV !== "production"
+      ? { idleTimeoutMillis: 5 * 60_000, keepAlive: true }
+      : {}),
+  });
   return new PrismaClient({ adapter });
 }
 

@@ -1,3 +1,5 @@
+import { cache } from "react";
+
 import { prisma } from "@/lib/db/prisma";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import type { AccommodationType } from "@/lib/generated/prisma/enums";
@@ -212,7 +214,8 @@ export async function getFeaturedResorts(limit = 6) {
   });
 }
 
-export async function getResortBySlug(slug: string) {
+// Cached per request: the page and its metadata both need the resort.
+export const getResortBySlug = cache(async (slug: string) => {
   return prisma.resort.findUnique({
     where: { slug },
     include: {
@@ -223,7 +226,7 @@ export async function getResortBySlug(slug: string) {
       location: true,
     },
   });
-}
+});
 
 export async function getPopularLocations() {
   return prisma.location.findMany({

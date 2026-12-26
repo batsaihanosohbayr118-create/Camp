@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { MapPin, Route as RouteIcon } from "lucide-react";
 
@@ -82,10 +83,13 @@ export default async function ResortDetailPage({
   const resortProvince = localizedProvince(locale, resort.province);
   const resortDistrict = localizedDistrict(locale, resort.district);
 
-  await prisma.resort.update({
-    where: { id: resort.id },
-    data: { viewCount: { increment: 1 } },
-  });
+  // Count the view after responding so visitors do not wait for the write.
+  after(() =>
+    prisma.resort.update({
+      where: { id: resort.id },
+      data: { viewCount: { increment: 1 } },
+    })
+  );
 
   const isFavorited = session?.user
     ? !!(await prisma.favorite.findUnique({
