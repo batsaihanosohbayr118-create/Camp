@@ -25,7 +25,6 @@ export function ForgotPasswordForm() {
   const t = useTranslations("ForgotPasswordForm");
   const [isPending, startTransition] = useTransition();
   const [sent, setSent] = useState(false);
-  const [devResetUrl, setDevResetUrl] = useState<string | null>(null);
 
   const form = useForm<ForgotPasswordInput>({
     resolver: zodResolver(forgotPasswordSchema),
@@ -34,11 +33,8 @@ export function ForgotPasswordForm() {
 
   function onSubmit(values: ForgotPasswordInput) {
     startTransition(async () => {
-      const result = await requestPasswordReset(values.email);
+      await requestPasswordReset(values.email);
       setSent(true);
-      if (result.ok && result.resetUrl) {
-        setDevResetUrl(result.resetUrl);
-      }
     });
   }
 
@@ -48,19 +44,6 @@ export function ForgotPasswordForm() {
         <p className="text-muted-foreground">
           {t("sentMessage")}
         </p>
-        {devResetUrl && (
-          <div className="rounded-xl bg-secondary/40 p-3">
-            <p className="text-xs text-muted-foreground">
-              {t("devHint")}
-            </p>
-            <a
-              href={devResetUrl}
-              className="mt-1 block break-all text-xs font-medium text-primary underline"
-            >
-              {devResetUrl}
-            </a>
-          </div>
-        )}
       </div>
     );
   }

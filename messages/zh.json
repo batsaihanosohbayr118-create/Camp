@@ -226,7 +226,6 @@
   "ForgotPasswordForm": {
     "email": "邮箱",
     "sentMessage": "如果该邮箱已注册，密码重置链接已发送。",
-    "devHint": "邮件服务器尚未配置，因此链接直接显示在此处（开发模式）：",
     "sending": "正在发送…",
     "submit": "发送重置链接"
   },

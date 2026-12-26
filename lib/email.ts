@@ -8,11 +8,16 @@ const FROM = process.env.EMAIL_FROM ?? "Vayora <onboarding@resend.dev>";
 
 export async function sendPasswordResetEmail(email: string, resetUrl: string) {
   if (!resend) {
-    console.log(`[email] RESEND_API_KEY тохируулаагүй тул илгээгдсэнгүй: ${email} -> ${resetUrl}`);
+    // The link grants account access, so only print it during local development.
+    if (process.env.NODE_ENV === "development") {
+      console.log(`[email] RESEND_API_KEY тохируулаагүй тул илгээгдсэнгүй: ${email} -> ${resetUrl}`);
+    } else {
+      console.error("[email] RESEND_API_KEY is not set; password reset email was not sent.");
+    }
     return;
   }
 
-  await resend.emails.send({
+  const { error } = await resend.emails.send({
     from: FROM,
     to: email,
     subject: "Vayora — Нууц үг сэргээх",
@@ -29,4 +34,7 @@ export async function sendPasswordResetEmail(email: string, resetUrl: string) {
       </div>
     `,
   });
+  if (error) {
+    console.error(`[email] Password reset email failed: ${error.name}: ${error.message}`);
+  }
 }

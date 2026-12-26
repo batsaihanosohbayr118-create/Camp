@@ -226,7 +226,6 @@
   "ForgotPasswordForm": {
     "email": "Email",
     "sentMessage": "If that email is registered, a password reset link has been sent.",
-    "devHint": "The email server isn't configured, so the link is shown here (development mode):",
     "sending": "Sending...",
     "submit": "Send reset link"
   },

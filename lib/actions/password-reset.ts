@@ -21,7 +21,7 @@ export async function requestPasswordReset(email: string) {
   const user = await prisma.user.findUnique({ where: { email } });
   // Always report success to avoid leaking which emails are registered.
   if (!user) {
-    return { ok: true as const, resetUrl: null };
+    return { ok: true as const };
   }
 
   const token = crypto.randomBytes(32).toString("hex");
@@ -37,9 +37,8 @@ export async function requestPasswordReset(email: string) {
 
   await sendPasswordResetEmail(email, resetUrl);
 
-  // Also surface the link directly so the flow stays testable without a
-  // configured email provider.
-  return { ok: true as const, resetUrl };
+  // Never return the link: whoever submits the form could take over the account.
+  return { ok: true as const };
 }
 
 export async function resetPassword(
