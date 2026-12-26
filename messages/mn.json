@@ -214,7 +214,14 @@
     "travelInterests": "Аяллын сонирхол",
     "genericError": "Бүртгэл үүсгэхэд алдаа гарлаа.",
     "submitting": "Бүртгэж байна...",
-    "submit": "Бүртгүүлэх"
+    "submit": "Бүртгүүлэх",
+    "lastNamePlaceholder": "Боржигон",
+    "firstNamePlaceholder": "Бат-Эрдэнэ",
+    "addressPlaceholder": "Хот, дүүрэг, хаяг",
+    "allergiesPlaceholder": "Жишээ: самар, сүү (үгүй бол 'байхгүй' гэж бичнэ үү)",
+    "favoriteFoodsPlaceholder": "Жишээ: махан хоол",
+    "dietaryRestrictionsPlaceholder": "Жишээ: цагаан хоолтон (үгүй бол 'байхгүй')",
+    "travelInterestsPlaceholder": "Жишээ: байгаль, морь унах"
   },
   "ForgotPasswordForm": {
     "email": "И-мэйл",

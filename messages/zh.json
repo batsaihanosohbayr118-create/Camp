@@ -214,7 +214,14 @@
     "travelInterests": "旅行兴趣",
     "genericError": "创建账户时出错。",
     "submitting": "正在注册…",
-    "submit": "注册"
+    "submit": "注册",
+    "lastNamePlaceholder": "Borjigon",
+    "firstNamePlaceholder": "Bat-Erdene",
+    "addressPlaceholder": "城市、区、详细地址",
+    "allergiesPlaceholder": "例如：坚果、牛奶（没有请填写“无”）",
+    "favoriteFoodsPlaceholder": "例如：肉类菜肴",
+    "dietaryRestrictionsPlaceholder": "例如：素食（没有请填写“无”）",
+    "travelInterestsPlaceholder": "例如：自然风光、骑马"
   },
   "ForgotPasswordForm": {
     "email": "邮箱",

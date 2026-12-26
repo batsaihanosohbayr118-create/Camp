@@ -86,7 +86,11 @@ export function FilterSidebar({ provinces, amenities, className }: Props) {
           onValueChange={(value) => setParam("province", value)}
         >
           <SelectTrigger className="w-full">
-            <SelectValue placeholder={t("allProvinces")} />
+            <SelectValue placeholder={t("allProvinces")}>
+              {(value: string | null) =>
+                value ? localizedProvince(locale, value) : t("allProvinces")
+              }
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             {provinces.map((p) => (

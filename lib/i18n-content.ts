@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/request";
+import { translateContent } from "@/lib/i18n-dictionary";
 
 export function localizedName(
   locale: Locale,
@@ -8,7 +9,7 @@ export function localizedName(
 ) {
   if (locale === "en" && nameEn) return nameEn;
   if (locale === "zh" && nameZh) return nameZh;
-  return name;
+  return translateContent(locale, name);
 }
 
 export function localizedDescription(
@@ -19,7 +20,7 @@ export function localizedDescription(
 ) {
   if (locale === "en" && descriptionEn) return descriptionEn;
   if (locale === "zh" && descriptionZh) return descriptionZh;
-  return description;
+  return translateContent(locale, description);
 }
 
 export function localizedAddress(
@@ -30,7 +31,7 @@ export function localizedAddress(
 ) {
   if (locale === "en" && addressEn) return addressEn;
   if (locale === "zh" && addressZh) return addressZh;
-  return address;
+  return translateContent(locale, address);
 }
 
 export function localizedList(
@@ -41,12 +42,12 @@ export function localizedList(
 ) {
   if (locale === "en" && listEn?.length) return listEn;
   if (locale === "zh" && listZh?.length) return listZh;
-  return list;
+  return list.map((item) => translateContent(locale, item));
 }
 
 const PROVINCE_TRANSLATIONS: Record<string, { en: string; zh: string }> = {
   "Улаанбаатар": { en: "Ulaanbaatar", zh: "乌兰巴托" },
-  "Архангай аймаг": { en: "Arkhangai Province", zh: "杭爱省" },
+  "Архангай аймаг": { en: "Arkhangai Province", zh: "后杭爱省" },
   "Баян-Өлгий аймаг": { en: "Bayan-Ölgii Province", zh: "巴彦乌列盖省" },
   "Баянхонгор аймаг": { en: "Bayankhongor Province", zh: "巴彦洪戈尔省" },
   "Булган аймаг": { en: "Bulgan Province", zh: "布尔干省" },
@@ -58,7 +59,7 @@ const PROVINCE_TRANSLATIONS: Record<string, { en: string; zh: string }> = {
   "Дундговь аймаг": { en: "Dundgovi Province", zh: "中戈壁省" },
   "Завхан аймаг": { en: "Zavkhan Province", zh: "扎布汗省" },
   "Орхон аймаг": { en: "Orkhon Province", zh: "鄂尔浑省" },
-  "Өвөрхангай аймаг": { en: "Övörkhangai Province", zh: "后杭爱省" },
+  "Өвөрхангай аймаг": { en: "Övörkhangai Province", zh: "前杭爱省" },
   "Өмнөговь аймаг": { en: "Ömnögovi Province", zh: "南戈壁省" },
   "Сүхбаатар аймаг": { en: "Sükhbaatar Province", zh: "苏赫巴托省" },
   "Сэлэнгэ аймаг": { en: "Selenge Province", zh: "色楞格省" },
@@ -91,7 +92,7 @@ export function localizedProvince(locale: Locale, province: string) {
 
 export function localizedDistrict(locale: Locale, district: string) {
   const translated = DISTRICT_TRANSLATIONS[district];
-  if (!translated) return district;
+  if (!translated) return translateContent(locale, district);
   if (locale === "en") return translated.en;
   if (locale === "zh") return translated.zh;
   return district;

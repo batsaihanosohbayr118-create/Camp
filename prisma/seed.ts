@@ -148,12 +148,12 @@ const LOCATIONS = [
   {
     name: "Архангай",
     nameEn: "Arkhangai",
-    nameZh: "杭爱",
+    nameZh: "后杭爱",
     slug: "arkhangai",
     province: "Архангай аймаг",
     description: "Тэрхийн цагаан нуур, халуун рашаанаараа алдартай Архангай аймаг.",
     descriptionEn: "Arkhangai province, famous for White Lake (Terkhiin Tsagaan Lake) and its hot springs.",
-    descriptionZh: "以特日欣查干湖（白湖）和温泉闻名的杭爱省。",
+    descriptionZh: "以特日欣查干湖（白湖）和温泉闻名的后杭爱省。",
     lat: 47.4767,
     lng: 101.4544,
     featured: true,
@@ -161,7 +161,7 @@ const LOCATIONS = [
   {
     name: "Өвөрхангай",
     nameEn: "Uvurkhangai",
-    nameZh: "后杭爱",
+    nameZh: "前杭爱",
     slug: "uvurkhangai",
     province: "Өвөрхангай аймаг",
     description: "Орхоны хөндий, Хархорин орчмын түүхэн дурсгалт газрууд.",

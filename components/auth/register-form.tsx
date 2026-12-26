@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -28,13 +28,14 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { registerSchema, type RegisterInput } from "@/lib/validations/auth";
-import { COUNTRIES } from "@/lib/countries";
+import { COUNTRIES, localizedCountryName } from "@/lib/countries";
 import { cn } from "@/lib/utils";
 
 const fieldClass = "h-10 rounded-lg px-3";
 
 export function RegisterForm() {
   const t = useTranslations("RegisterForm");
+  const locale = useLocale();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -103,7 +104,7 @@ export function RegisterForm() {
                 <FormControl>
                   <Input
                     className={fieldClass}
-                    placeholder="Боржигон"
+                    placeholder={t("lastNamePlaceholder")}
                     {...field}
                   />
                 </FormControl>
@@ -120,7 +121,7 @@ export function RegisterForm() {
                 <FormControl>
                   <Input
                     className={fieldClass}
-                    placeholder="Бат-Эрдэнэ"
+                    placeholder={t("firstNamePlaceholder")}
                     {...field}
                   />
                 </FormControl>
@@ -188,7 +189,7 @@ export function RegisterForm() {
                           return (
                             <span className="flex items-center gap-2">
                               <CountryFlag src={country.flagUrl} />
-                              {country.name}
+                              {localizedCountryName(locale, country)}
                             </span>
                           );
                         }}
@@ -200,7 +201,7 @@ export function RegisterForm() {
                       <SelectItem key={country.code} value={country.name}>
                         <span className="flex items-center gap-2">
                           <CountryFlag src={country.flagUrl} />
-                          {country.name}
+                          {localizedCountryName(locale, country)}
                         </span>
                       </SelectItem>
                     ))}
@@ -239,7 +240,7 @@ export function RegisterForm() {
               <FormControl>
                 <Input
                   className={fieldClass}
-                  placeholder="Хот, дүүрэг, хаяг"
+                  placeholder={t("addressPlaceholder")}
                   {...field}
                 />
               </FormControl>
@@ -265,7 +266,7 @@ export function RegisterForm() {
                     <Textarea
                       className="rounded-lg"
                       rows={1}
-                      placeholder="Жишээ: самар, сүү (үгүй бол 'байхгүй' гэж бичнэ үү)"
+                      placeholder={t("allergiesPlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -284,7 +285,7 @@ export function RegisterForm() {
                     <Textarea
                       className="rounded-lg"
                       rows={1}
-                      placeholder="Жишээ: махан хоол"
+                      placeholder={t("favoriteFoodsPlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -304,7 +305,7 @@ export function RegisterForm() {
                   <FormControl>
                     <Input
                       className={fieldClass}
-                      placeholder="Жишээ: цагаан хоолтон (үгүй бол 'байхгүй')"
+                      placeholder={t("dietaryRestrictionsPlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -323,7 +324,7 @@ export function RegisterForm() {
                     <Textarea
                       className="rounded-lg"
                       rows={1}
-                      placeholder="Жишээ: байгаль, морь унах"
+                      placeholder={t("travelInterestsPlaceholder")}
                       {...field}
                     />
                   </FormControl>

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   ControlPosition,
   InfoWindow,
@@ -20,6 +20,8 @@ import { MapResortPopup } from "@/components/map/map-resort-popup";
 import { AimagBoundaries } from "@/components/map/aimag-boundaries";
 import { createNamePinIcon, createProvinceIcon } from "@/lib/maps/marker-icon";
 import { MONGOLIA_CENTER, MONGOLIA_DEFAULT_ZOOM } from "@/lib/maps/config";
+import { localizedProvince } from "@/lib/i18n-content";
+import type { Locale } from "@/i18n/request";
 import { cn } from "@/lib/utils";
 
 export type MapResort = {
@@ -74,6 +76,7 @@ export function ResortMap({
 
 function ProvinceDrillMarkers({ resorts }: { resorts: MapResort[] }) {
   const t = useTranslations("ResortMap");
+  const locale = useLocale() as Locale;
   const map = useMap();
   const [selectedProvince, setSelectedProvince] = useState<string | null>(null);
   const [hovered, setHovered] = useState<{ name: string; count: number } | null>(
@@ -139,7 +142,7 @@ function ProvinceDrillMarkers({ resorts }: { resorts: MapResort[] }) {
       {hovered && (
         <MapControl position={ControlPosition.TOP_LEFT}>
           <div className="m-3 rounded-full border border-border/60 bg-card px-3.5 py-2 text-sm font-medium text-foreground shadow-md">
-            {hovered.name} · {t("resortCount", { count: hovered.count })}
+            {localizedProvince(locale, hovered.name)} · {t("resortCount", { count: hovered.count })}
           </div>
         </MapControl>
       )}
@@ -148,8 +151,11 @@ function ProvinceDrillMarkers({ resorts }: { resorts: MapResort[] }) {
         <Marker
           key={group.province}
           position={group.center}
-          icon={createProvinceIcon(group.province, group.items.length)}
-          title={`${group.province} (${group.items.length})`}
+          icon={createProvinceIcon(
+            localizedProvince(locale, group.province),
+            group.items.length
+          )}
+          title={`${localizedProvince(locale, group.province)} (${group.items.length})`}
           onClick={() => setSelectedProvince(group.province)}
         />
       ))}

@@ -170,8 +170,14 @@ export async function generateItinerary(input: TripPlannerInput, locale: Locale)
   const travelMinutes = distanceKm != null ? (distanceKm / AVG_SPEED_KMH) * 60 : undefined;
 
   const title = t("headerTitle", { location: locationName, days: input.days });
-  const accommodationName =
-    picked?.accommodation.name ?? t("day1DefaultAccommodation");
+  const accommodationName = picked
+    ? localizedName(
+        locale,
+        picked.accommodation.name,
+        picked.accommodation.nameEn,
+        picked.accommodation.nameZh
+      )
+    : t("day1DefaultAccommodation");
   const travel =
     distanceKm != null && travelMinutes != null
       ? {
@@ -234,7 +240,7 @@ export async function generateItinerary(input: TripPlannerInput, locale: Locale)
   const cost = picked
     ? {
         line: t("budgetSummaryLine", {
-          accommodation: picked.accommodation.name,
+          accommodation: accommodationName,
           units: picked.units,
           days: input.days,
           total: formatMNT(picked.accommodation.price * picked.units * input.days, locale),

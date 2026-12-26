@@ -214,7 +214,14 @@
     "travelInterests": "Travel interests",
     "genericError": "Something went wrong while creating your account.",
     "submitting": "Signing up...",
-    "submit": "Sign up"
+    "submit": "Sign up",
+    "lastNamePlaceholder": "Borjigon",
+    "firstNamePlaceholder": "Bat-Erdene",
+    "addressPlaceholder": "City, district, address",
+    "allergiesPlaceholder": "E.g. nuts, milk (write \"none\" if not applicable)",
+    "favoriteFoodsPlaceholder": "E.g. meat dishes",
+    "dietaryRestrictionsPlaceholder": "E.g. vegetarian (or \"none\")",
+    "travelInterestsPlaceholder": "E.g. nature, horse riding"
   },
   "ForgotPasswordForm": {
     "email": "Email",

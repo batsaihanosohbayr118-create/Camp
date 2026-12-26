@@ -195,6 +195,15 @@ const RAW_COUNTRIES: { code: string; name: string }[] = [
   { code: "JP", name: "Япон" },
 ];
 
+/** Display name only; the Mongolian `name` is what gets stored on the user. */
+export function localizedCountryName(locale: string, country: Country) {
+  if (locale === "mn") return country.name;
+  return (
+    new Intl.DisplayNames([locale], { type: "region" }).of(country.code) ??
+    country.name
+  );
+}
+
 export const COUNTRIES: Country[] = RAW_COUNTRIES.map((c) => ({
   ...c,
   flagUrl: flagUrl(c.code),

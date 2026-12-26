@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
   Compass,
@@ -38,7 +38,7 @@ import {
   type ProfileUpdateInput,
 } from "@/lib/validations/profile";
 import { updateProfile } from "@/lib/actions/profile";
-import { COUNTRIES } from "@/lib/countries";
+import { COUNTRIES, localizedCountryName } from "@/lib/countries";
 import { cn } from "@/lib/utils";
 
 const fieldClass = "h-11 rounded-xl px-3.5";
@@ -72,6 +72,7 @@ export function ProfileForm({
   defaultValues: ProfileUpdateInput;
 }) {
   const t = useTranslations("ProfileForm");
+  const locale = useLocale();
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<ProfileUpdateInput>({
@@ -156,7 +157,7 @@ export function ProfileForm({
                             return (
                               <span className="flex items-center gap-2">
                                 <CountryFlag src={country.flagUrl} />
-                                {country.name}
+                                {localizedCountryName(locale, country)}
                               </span>
                             );
                           }}
@@ -168,7 +169,7 @@ export function ProfileForm({
                         <SelectItem key={country.code} value={country.name}>
                           <span className="flex items-center gap-2">
                             <CountryFlag src={country.flagUrl} />
-                            {country.name}
+                            {localizedCountryName(locale, country)}
                           </span>
                         </SelectItem>
                       ))}
