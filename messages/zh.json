@@ -521,6 +521,18 @@
     "roleUpdated": "权限已成功更新",
     "changeRole": "更改用户权限"
   },
+  "NotFoundPage": {
+    "title": "页面未找到",
+    "description": "您访问的页面不存在或已被删除。",
+    "home": "返回首页",
+    "search": "查找度假村"
+  },
+  "ErrorPage": {
+    "title": "出错了",
+    "description": "无法加载此页面，请稍后重试。",
+    "retry": "重试",
+    "home": "返回首页"
+  },
   "RootMetadata": {
     "title": "Vayora — 蒙古国度假村",
     "description": "一站式发现并预订蒙古国最美的度假村。"

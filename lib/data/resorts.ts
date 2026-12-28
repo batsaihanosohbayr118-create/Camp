@@ -249,14 +249,22 @@ export async function getDistinctProvinces() {
 
 export async function getHomeStats() {
   const [resortCount, provinces, ratingAgg] = await Promise.all([
-    prisma.resort.count(),
-    prisma.resort.findMany({ distinct: ["province"], select: { province: true } }),
-    prisma.resort.aggregate({ _avg: { rating: true } }),
+    prisma.resort.count({ where: { status: "APPROVED" } }),
+    prisma.resort.findMany({
+      where: { status: "APPROVED" },
+      distinct: ["province"],
+      select: { province: true },
+    }),
+    // A rating of 0 means "not rated yet", so it must not lower the average.
+    prisma.resort.aggregate({
+      where: { status: "APPROVED", rating: { gt: 0 } },
+      _avg: { rating: true },
+    }),
   ]);
 
   return {
     resortCount,
     provinceCount: provinces.length,
-    averageRating: ratingAgg._avg.rating ?? 0,
+    averageRating: ratingAgg._avg.rating,
   };
 }

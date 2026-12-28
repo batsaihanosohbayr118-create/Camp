@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Toaster } from "@/components/ui/sonner";
 import { SessionProvider } from "@/components/providers/session-provider";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({
@@ -23,14 +24,13 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("RootMetadata");
   return {
-    metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-    ),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: t("title"),
       template: "%s | Vayora",
     },
     description: t("description"),
+    openGraph: { siteName: "Vayora", type: "website" },
     appleWebApp: {
       title: "Vayora",
       statusBarStyle: "black-translucent",

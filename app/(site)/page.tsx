@@ -41,10 +41,11 @@ export default async function HomePage() {
       <section className="relative min-h-[620px] overflow-hidden bg-primary sm:min-h-[680px] lg:min-h-[740px]">
         <div className="absolute -inset-1">
           <Image
-            src="https://i.pinimg.com/1200x/b6/10/d9/b610d9eae52b5f007dc8797dae6f63f6.jpg"
+            src="/hero.webp"
             alt=""
             fill
             priority
+            sizes="100vw"
             className="hero-image-motion object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20" />
@@ -68,8 +69,8 @@ export default async function HomePage() {
             {t("subtitle")}
           </p>
 
-          <div className="animate-in fade-in slide-in-from-bottom-6 mx-auto mt-9 w-full max-w-4xl sm:max-w-md md:max-w-4xl delay-500 duration-700 fill-mode-both">
-            <SearchBar locations={searchBarLocations} />
+          <div className="animate-in fade-in slide-in-from-bottom-6 mx-auto mt-9 w-full max-w-4xl sm:max-w-md md:max-w-4xl delay-500 duration-700 fill-mode-backwards">
+            <SearchBar glass locations={searchBarLocations} />
           </div>
 
           <div className="animate-in fade-in mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-white/90 delay-700 duration-700 fill-mode-both">
@@ -82,11 +83,15 @@ export default async function HomePage() {
               <MapPin className="size-4 text-emerald-300" />
               {t("statProvinces", { count: stats.provinceCount })}
             </div>
-            <div className="hidden h-4 w-px bg-white/25 sm:block" />
-            <div className="flex items-center gap-1.5 text-sm font-medium">
-              <Star className="size-4 fill-amber-400 text-amber-400" />
-              {t("statRating", { rating: stats.averageRating.toFixed(1) })}
-            </div>
+            {stats.averageRating != null && (
+              <>
+                <div className="hidden h-4 w-px bg-white/25 sm:block" />
+                <div className="flex items-center gap-1.5 text-sm font-medium">
+                  <Star className="size-4 fill-amber-400 text-amber-400" />
+                  {t("statRating", { rating: stats.averageRating.toFixed(1) })}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>

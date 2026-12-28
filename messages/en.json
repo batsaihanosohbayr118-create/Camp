@@ -521,6 +521,18 @@
     "roleUpdated": "Role updated successfully",
     "changeRole": "Change user role"
   },
+  "NotFoundPage": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has been removed.",
+    "home": "Go home",
+    "search": "Find resorts"
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "description": "We couldn't load this page. Please wait a moment and try again.",
+    "retry": "Try again",
+    "home": "Go home"
+  },
   "RootMetadata": {
     "title": "Vayora — Mongolia's resorts",
     "description": "Discover and book Mongolia's most beautiful resorts, all in one place."

@@ -25,6 +25,8 @@ type Props = {
   locations: LocationOption[];
   className?: string;
   compact?: boolean;
+  /** See-through style with white text, for use on top of a photo. */
+  glass?: boolean;
   initialLocationSlug?: string;
   initialGuests?: number;
   initialDuration?: number;
@@ -36,6 +38,7 @@ export function SearchBar({
   locations,
   className,
   compact = false,
+  glass = false,
   initialLocationSlug = "",
   initialGuests = 2,
   initialDuration = 2,
@@ -73,16 +76,23 @@ export function SearchBar({
     router.push(`/search?${params.toString()}`);
   }
 
+  const fieldClass = cn(
+    "flex flex-1 items-center gap-2.5 rounded-2xl px-3 py-2 text-left md:rounded-full",
+    glass ? "hover:bg-white/15" : "md:hover:bg-secondary/60"
+  );
+
   return (
     <form
       onSubmit={handleSubmit}
       className={cn(
         "flex w-full flex-col gap-2 rounded-3xl border border-border/60 bg-card/95 p-2.5 shadow-xl shadow-black/5 backdrop-blur md:flex-row md:items-center md:gap-1 md:rounded-full",
         compact && "shadow-none md:rounded-2xl",
+        glass &&
+          "border-white/30 bg-white/10 text-white shadow-black/20 inset-shadow-sm inset-shadow-white/20 backdrop-blur-md backdrop-saturate-150 [&_.bg-border]:bg-white/30 [&_.text-muted-foreground]:text-white/90",
         className
       )}
     >
-      <div className="flex flex-1 items-center gap-2.5 rounded-2xl px-3 py-2 md:rounded-full md:hover:bg-secondary/60">
+      <div className={fieldClass}>
         <MapPin className="size-4.5 shrink-0 text-muted-foreground" />
         <Select
           value={locationSlug}
@@ -105,7 +115,7 @@ export function SearchBar({
 
       <div className="hidden h-8 w-px bg-border md:block" />
 
-      <div className="flex flex-1 items-center gap-2.5 rounded-2xl px-3 py-2 md:rounded-full md:hover:bg-secondary/60">
+      <div className={fieldClass}>
         <Select value={landscape} onValueChange={(value) => setLandscape(value ?? "")}>
           <SelectTrigger className="h-auto w-full border-0 p-0 shadow-none focus-visible:ring-0 text-sm">
             <span className={cn("flex-1 text-left", !selectedLandscape && "text-muted-foreground")}>
@@ -125,7 +135,7 @@ export function SearchBar({
       <div className="hidden h-8 w-px bg-border md:block" />
 
       <Popover>
-        <PopoverTrigger className="flex flex-1 items-center gap-2.5 rounded-2xl px-3 py-2 text-left md:rounded-full md:hover:bg-secondary/60">
+        <PopoverTrigger className={fieldClass}>
           <Wallet className="size-4.5 shrink-0 text-muted-foreground" />
           <span className="truncate text-sm">{budget.toLocaleString("mn-MN")}₮</span>
         </PopoverTrigger>
@@ -162,7 +172,7 @@ export function SearchBar({
       <div className="hidden h-8 w-px bg-border md:block" />
 
       <Popover>
-        <PopoverTrigger className="flex flex-1 items-center gap-2.5 rounded-2xl px-3 py-2 text-left md:rounded-full md:hover:bg-secondary/60">
+        <PopoverTrigger className={fieldClass}>
           <Users className="size-4.5 shrink-0 text-muted-foreground" />
           <span className="truncate text-sm">{t("guestsCount", { count: guests })}</span>
         </PopoverTrigger>
