@@ -57,6 +57,7 @@
     "landscapeLake": "湖泊",
     "landscapeWater": "海洋、水域",
     "totalBudget": "总预算",
+    "any": "不限",
     "howManyDays": "几天？",
     "days": "{count} 天",
     "guests": "人数",
@@ -208,7 +209,7 @@
     "selectCountry": "选择国家",
     "password": "密码",
     "address": "地址",
-    "travelInfoTitle": "旅行补充信息",
+    "travelInfoTitle": "旅行补充信息（选填）",
     "allergies": "过敏信息",
     "favoriteFoods": "喜欢的食物",
     "dietaryRestrictions": "饮食限制",
@@ -429,6 +430,7 @@
   "ResortForm": {
     "autoTranslatePlaceholder": "留空则自动翻译",
     "translationFailed": "已保存，但自动翻译失败。",
+    "imagesNotCopied": "已保存，但有 {count} 张图片无法复制。链接可能已失效，请直接上传图片文件。",
     "importFromUrl": "从官方网站导入",
     "importFromUrlPlaceholder": "https://example.com",
     "importFromUrlHint": "粘贴度假村官网链接，即可自动填充名称、简介、电话、邮箱和图片。请核实导入的信息并按需修改。",
@@ -470,6 +472,7 @@
   "AccommodationManager": {
     "autoTranslatePlaceholder": "留空则自动翻译",
     "translationFailed": "已保存，但自动翻译失败。",
+    "imagesNotCopied": "已保存，但有 {count} 张图片无法复制。链接可能已失效，请直接上传图片文件。",
     "added": "住宿已添加",
     "confirmDelete": "确定要删除此住宿吗？",
     "deleted": "住宿已删除",
@@ -533,9 +536,26 @@
     "retry": "重试",
     "home": "返回首页"
   },
+  "Validation": {
+    "firstNameRequired": "请输入姓名",
+    "lastNameRequired": "请输入姓氏",
+    "emailInvalid": "邮箱地址无效",
+    "phoneRequired": "请输入电话号码",
+    "nationalityRequired": "请输入国籍或国家",
+    "detailsRequired": "请输入详细信息",
+    "passwordTooShort": "密码至少需要 8 个字符",
+    "passwordRequired": "请输入密码",
+    "provinceRequired": "请输入省份",
+    "districtRequired": "请输入县",
+    "addressRequired": "请输入地址",
+    "descriptionTooShort": "请至少输入 20 个字符",
+    "linkExpired": "该链接已过期。",
+    "notSignedIn": "您尚未登录",
+    "invalidData": "数据无效"
+  },
   "RootMetadata": {
     "title": "Vayora — 蒙古国度假村",
-    "description": "一站式发现并预订蒙古国最美的度假村。"
+    "description": "一站式发现蒙古国最美的度假村，轻松规划行程。"
   },
   "SearchPageMetadata": {
     "title": "查找度假村",

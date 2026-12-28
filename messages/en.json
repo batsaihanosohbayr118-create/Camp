@@ -57,6 +57,7 @@
     "landscapeLake": "Lake",
     "landscapeWater": "Sea, water",
     "totalBudget": "Total budget",
+    "any": "Any",
     "howManyDays": "How many days?",
     "days": "{count, plural, one {# day} other {# days}}",
     "guests": "Guests",
@@ -208,7 +209,7 @@
     "selectCountry": "Select a country",
     "password": "Password",
     "address": "Address",
-    "travelInfoTitle": "Additional travel information",
+    "travelInfoTitle": "Additional travel information (optional)",
     "allergies": "Allergies",
     "favoriteFoods": "Favorite foods",
     "dietaryRestrictions": "Dietary restrictions",
@@ -429,6 +430,7 @@
   "ResortForm": {
     "autoTranslatePlaceholder": "Leave blank to translate automatically",
     "translationFailed": "Saved, but automatic translation failed.",
+    "imagesNotCopied": "Saved, but {count, plural, one {# image} other {# images}} couldn't be copied. The link may be broken, so please upload the image as a file.",
     "importFromUrl": "Import from official website",
     "importFromUrlPlaceholder": "https://example.com",
     "importFromUrlHint": "Paste the resort's website URL to auto-fill the name, description, phone, email, and images. Review the imported data and edit as needed.",
@@ -470,6 +472,7 @@
   "AccommodationManager": {
     "autoTranslatePlaceholder": "Leave blank to translate automatically",
     "translationFailed": "Saved, but automatic translation failed.",
+    "imagesNotCopied": "Saved, but {count, plural, one {# image} other {# images}} couldn't be copied. The link may be broken, so please upload the image as a file.",
     "added": "Accommodation added",
     "confirmDelete": "Delete this accommodation?",
     "deleted": "Accommodation deleted",
@@ -533,9 +536,26 @@
     "retry": "Try again",
     "home": "Go home"
   },
+  "Validation": {
+    "firstNameRequired": "Please enter your name",
+    "lastNameRequired": "Please enter your last name",
+    "emailInvalid": "This email address isn't valid",
+    "phoneRequired": "Please enter your phone number",
+    "nationalityRequired": "Please enter your nationality or country",
+    "detailsRequired": "Please enter the details",
+    "passwordTooShort": "The password must be at least 8 characters",
+    "passwordRequired": "Please enter your password",
+    "provinceRequired": "Please enter the province",
+    "districtRequired": "Please enter the district",
+    "addressRequired": "Please enter the address",
+    "descriptionTooShort": "Please write at least 20 characters",
+    "linkExpired": "This link has expired.",
+    "notSignedIn": "You are not signed in",
+    "invalidData": "Invalid data"
+  },
   "RootMetadata": {
     "title": "Vayora — Mongolia's resorts",
-    "description": "Discover and book Mongolia's most beautiful resorts, all in one place."
+    "description": "Discover Mongolia's most beautiful resorts and plan your trip, all in one place."
   },
   "SearchPageMetadata": {
     "title": "Find resorts",

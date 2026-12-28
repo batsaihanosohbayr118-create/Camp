@@ -171,6 +171,9 @@ export function ResortForm({
 
       toast.success(mode === "create" ? t("created") : t("saved"));
       if (!result.translated) toast.warning(t("translationFailed"));
+      if (result.imagesNotCopied > 0) {
+        toast.warning(t("imagesNotCopied", { count: result.imagesNotCopied }));
+      }
       router.push("/admin/resorts");
       router.refresh();
     });

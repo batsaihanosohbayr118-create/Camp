@@ -18,6 +18,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { safeRedirectPath } from "@/lib/safe-redirect";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 
 export function LoginForm() {
@@ -48,7 +49,7 @@ export function LoginForm() {
       return;
     }
 
-    router.push(searchParams.get("callbackUrl") ?? "/");
+    router.push(safeRedirectPath(searchParams.get("callbackUrl")));
     router.refresh();
   }
 

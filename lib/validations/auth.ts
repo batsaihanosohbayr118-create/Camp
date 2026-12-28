@@ -1,36 +1,42 @@
 import { z } from "zod";
 
+// Messages are keys of "Validation" in messages/*.json.
+
+// Stored in lower case, so "Bat@x.mn" and "bat@x.mn" are the same account.
+export const emailSchema = z.string().trim().toLowerCase().email("emailInvalid");
+
 export const registerSchema = z.object({
-  firstName: z.string().min(2, "Нэрээ оруулна уу"),
-  lastName: z.string().min(2, "Овгоо оруулна уу"),
-  email: z.string().email("И-мэйл хаяг буруу байна"),
-  phone: z.string().min(8, "Утасны дугаараа оруулна уу"),
-  nationality: z.string().min(2, "Иргэншил эсвэл улсаа оруулна уу"),
-  address: z.string().min(2, "Дэлгэрэнгүй мэдээллээ оруулна уу"),
-  allergies: z.string().min(2, "Энэ талбарыг бөглөнө үү"),
-  favoriteFoods: z.string().min(2, "Энэ талбарыг бөглөнө үү"),
-  dietaryRestrictions: z.string().min(2, "Энэ талбарыг бөглөнө үү"),
-  travelInterests: z.string().min(2, "Энэ талбарыг бөглөнө үү"),
-  password: z.string().min(6, "Нууц үг хамгийн багадаа 6 тэмдэгт байх ёстой"),
+  firstName: z.string().min(2, "firstNameRequired"),
+  lastName: z.string().min(2, "lastNameRequired"),
+  email: emailSchema,
+  phone: z.string().min(8, "phoneRequired"),
+  nationality: z.string().min(2, "nationalityRequired"),
+  address: z.string().min(2, "detailsRequired"),
+  // Optional: may be left empty.
+  allergies: z.string(),
+  favoriteFoods: z.string(),
+  dietaryRestrictions: z.string(),
+  travelInterests: z.string(),
+  password: z.string().min(8, "passwordTooShort"),
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
 
 export const loginSchema = z.object({
-  email: z.string().email("И-мэйл хаяг буруу байна"),
-  password: z.string().min(1, "Нууц үгээ оруулна уу"),
+  email: emailSchema,
+  password: z.string().min(1, "passwordRequired"),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;
 
 export const forgotPasswordSchema = z.object({
-  email: z.string().email("И-мэйл хаяг буруу байна"),
+  email: emailSchema,
 });
 
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
 
 export const resetPasswordSchema = z.object({
-  password: z.string().min(6, "Нууц үг хамгийн багадаа 6 тэмдэгт байх ёстой"),
+  password: z.string().min(8, "passwordTooShort"),
 });
 
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Users } from "lucide-react";
 
+import { ResortImage } from "@/components/resort/resort-image";
 import { formatMNT } from "@/lib/format";
 import { localizedName, localizedList } from "@/lib/i18n-content";
 import type { Locale } from "@/i18n/request";
@@ -39,15 +39,7 @@ export function AccommodationCard({ accommodation }: Props) {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-border/60 sm:flex-row">
       <div className="relative h-44 w-full shrink-0 bg-muted sm:h-auto sm:w-64">
-        {cover && (
-          <Image
-            src={cover}
-            alt={name}
-            fill
-            sizes="256px"
-            className="object-cover"
-          />
-        )}
+        <ResortImage src={cover} alt={name} sizes="256px" className="object-cover" />
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-4">

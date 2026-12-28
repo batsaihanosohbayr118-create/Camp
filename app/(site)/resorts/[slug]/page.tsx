@@ -133,7 +133,10 @@ export default async function ResortDetailPage({
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        // Escape "<" so text such as "</script>" in a description can't run as code.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
 
       <ImageGallery

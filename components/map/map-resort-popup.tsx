@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 
+import { ResortImage } from "@/components/resort/resort-image";
 import { RatingStars } from "@/components/resort/rating-stars";
 import { formatMNT } from "@/lib/format";
 import type { MapResort } from "@/components/map/resort-map";
@@ -23,10 +23,9 @@ export function MapResortPopup({ resort, onNavigate }: Props) {
     >
       {resort.coverUrl && (
         <div className="relative h-28 w-full">
-          <Image
+          <ResortImage
             src={resort.coverUrl}
             alt={resort.name}
-            fill
             sizes="224px"
             className="object-cover"
           />

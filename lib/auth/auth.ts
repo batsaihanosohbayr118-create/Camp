@@ -6,6 +6,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 
 import { prisma } from "@/lib/db/prisma";
+import { emailSchema } from "@/lib/validations/auth";
 import {
   RATE_LIMITS,
   clearRateLimit,
@@ -18,7 +19,7 @@ class RateLimitedSignin extends CredentialsSignin {
 }
 
 const credentialsSchema = z.object({
-  email: z.string().email(),
+  email: emailSchema,
   password: z.string().min(6),
 });
 

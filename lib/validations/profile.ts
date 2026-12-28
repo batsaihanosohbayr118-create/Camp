@@ -1,15 +1,16 @@
 import { z } from "zod";
 
 export const profileUpdateSchema = z.object({
-  firstName: z.string().min(2, "Нэрээ оруулна уу"),
-  lastName: z.string().min(2, "Овгоо оруулна уу"),
-  phone: z.string().min(8, "Утасны дугаараа оруулна уу"),
-  nationality: z.string().min(2, "Иргэншил эсвэл улсаа оруулна уу"),
-  address: z.string().min(2, "Дэлгэрэнгүй мэдээллээ оруулна уу"),
-  allergies: z.string().min(2, "Энэ талбарыг бөглөнө үү"),
-  favoriteFoods: z.string().min(2, "Энэ талбарыг бөглөнө үү"),
-  dietaryRestrictions: z.string().min(2, "Энэ талбарыг бөглөнө үү"),
-  travelInterests: z.string().min(2, "Энэ талбарыг бөглөнө үү"),
+  firstName: z.string().min(2, "firstNameRequired"),
+  lastName: z.string().min(2, "lastNameRequired"),
+  phone: z.string().min(8, "phoneRequired"),
+  nationality: z.string().min(2, "nationalityRequired"),
+  address: z.string().min(2, "detailsRequired"),
+  // Optional: may be left empty.
+  allergies: z.string(),
+  favoriteFoods: z.string(),
+  dietaryRestrictions: z.string(),
+  travelInterests: z.string(),
 });
 
 export type ProfileUpdateInput = z.infer<typeof profileUpdateSchema>;

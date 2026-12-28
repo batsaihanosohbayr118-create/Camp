@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 
 import { auth } from "@/lib/auth/auth";
+import { copyImagesToCloudinary } from "@/lib/cloudinary";
 import { prisma } from "@/lib/db/prisma";
+import { getValidationMessage } from "@/lib/validation-message";
 import {
   accommodationFormSchema,
   type AccommodationFormInput,
@@ -25,18 +27,21 @@ export async function createAccommodation(
   }
   const parsed = accommodationFormSchema.safeParse(input);
   if (!parsed.success) {
-    return { ok: false as const, error: parsed.error.issues[0]?.message ?? "Буруу өгөгдөл" };
+    return { ok: false as const, error: await getValidationMessage(parsed.error) };
   }
 
   const { imageUrls, ...accommodationData } = parsed.data;
-  const translations = await resolveAccommodationTranslations(accommodationData);
+  const [translations, images] = await Promise.all([
+    resolveAccommodationTranslations(accommodationData),
+    copyImagesToCloudinary(imageUrls),
+  ]);
 
   await prisma.accommodation.create({
     data: {
       resortId,
       ...accommodationData,
       ...translations,
-      images: imageUrls,
+      images: images.urls,
     },
   });
   await recalcResortPriceFrom(resortId);
@@ -44,6 +49,7 @@ export async function createAccommodation(
   revalidatePath(`/admin/resorts/${resortId}/edit`);
   return {
     ok: true as const,
+    imagesNotCopied: images.failed,
     translated:
       !!(translations.nameEn && translations.nameZh) &&
       (accommodationData.facilities.length === 0 ||

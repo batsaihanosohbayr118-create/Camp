@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { ImagePlaceholder } from "@/components/resort/resort-image";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -19,14 +20,25 @@ type Props = {
   resortName: string;
 };
 
-export function ImageGallery({ images, resortName }: Props) {
+export function ImageGallery({ images: allImages, resortName }: Props) {
   const t = useTranslations("ImageGallery");
   const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
+  const [selected, setIndex] = useState(0);
+  const [failedUrls, setFailedUrls] = useState<string[]>([]);
+
+  // Leave out images that don't load instead of showing empty boxes.
+  const images = allImages.filter((img) => !failedUrls.includes(img.url));
+  const index = Math.min(selected, Math.max(images.length - 1, 0));
+
+  function markFailed(url: string) {
+    setFailedUrls((prev) => (prev.includes(url) ? prev : [...prev, url]));
+  }
 
   if (images.length === 0) {
     return (
-      <div className="aspect-video w-full rounded-3xl bg-muted sm:aspect-[21/9]" />
+      <div className="relative aspect-video w-full overflow-hidden rounded-3xl sm:aspect-[21/9]">
+        <ImagePlaceholder />
+      </div>
     );
   }
 
@@ -51,6 +63,7 @@ export function ImageGallery({ images, resortName }: Props) {
               src={img.url}
               alt={img.alt ?? resortName}
               fill
+              onError={() => markFailed(img.url)}
               priority={i === 0}
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
               className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -85,6 +98,7 @@ export function ImageGallery({ images, resortName }: Props) {
               src={images[index].url}
               alt={images[index].alt ?? resortName}
               fill
+              onError={() => markFailed(images[index].url)}
               sizes="100vw"
               className="animate-in fade-in object-contain duration-300"
             />
@@ -109,7 +123,7 @@ export function ImageGallery({ images, resortName }: Props) {
                   size="icon"
                   className="absolute top-1/2 left-3 -translate-y-1/2 text-white hover:bg-white/10 hover:text-white"
                   onClick={() =>
-                    setIndex((i) => (i - 1 + images.length) % images.length)
+                    setIndex((index - 1 + images.length) % images.length)
                   }
                 >
                   <ChevronLeft />
@@ -119,7 +133,7 @@ export function ImageGallery({ images, resortName }: Props) {
                   variant="ghost"
                   size="icon"
                   className="absolute top-1/2 right-3 -translate-y-1/2 text-white hover:bg-white/10 hover:text-white"
-                  onClick={() => setIndex((i) => (i + 1) % images.length)}
+                  onClick={() => setIndex((index + 1) % images.length)}
                 >
                   <ChevronRight />
                 </Button>
@@ -141,7 +155,14 @@ export function ImageGallery({ images, resortName }: Props) {
                   i === index && "opacity-100 ring-2 ring-white"
                 )}
               >
-                <Image src={img.url} alt="" fill sizes="56px" className="object-cover" />
+                <Image
+                  src={img.url}
+                  alt=""
+                  fill
+                  sizes="56px"
+                  className="object-cover"
+                  onError={() => markFailed(img.url)}
+                />
               </button>
             ))}
           </div>

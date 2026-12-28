@@ -3,9 +3,11 @@
 import { revalidatePath } from "next/cache";
 
 import { auth } from "@/lib/auth/auth";
+import { copyImagesToCloudinary } from "@/lib/cloudinary";
 import { prisma } from "@/lib/db/prisma";
 import { slugify } from "@/lib/slugify";
 import { resolveResortTranslations } from "@/lib/translate";
+import { getValidationMessage } from "@/lib/validation-message";
 import { resortFormSchema, type ResortFormInput } from "@/lib/validations/resort";
 
 async function requireAdmin() {
@@ -36,11 +38,14 @@ export async function createResort(input: ResortFormInput) {
 
   const parsed = resortFormSchema.safeParse(input);
   if (!parsed.success) {
-    return { ok: false as const, error: parsed.error.issues[0]?.message ?? "Буруу өгөгдөл" };
+    return { ok: false as const, error: await getValidationMessage(parsed.error) };
   }
   const data = parsed.data;
   const slug = await uniqueSlug(data.name);
-  const translations = await resolveResortTranslations(data);
+  const [translations, images] = await Promise.all([
+    resolveResortTranslations(data),
+    copyImagesToCloudinary(data.imageUrls),
+  ]);
 
   const resort = await prisma.resort.create({
     data: {
@@ -62,7 +67,7 @@ export async function createResort(input: ResortFormInput) {
       priceFrom: 0,
       status: "APPROVED",
       images: {
-        create: data.imageUrls.map((url, i) => ({
+        create: images.urls.map((url, i) => ({
           url,
           order: i,
           isCover: i === 0,
@@ -81,6 +86,7 @@ export async function createResort(input: ResortFormInput) {
     ok: true as const,
     resortId: resort.id,
     translated: Object.values(translations).every(Boolean),
+    imagesNotCopied: images.failed,
   };
 }
 
@@ -93,16 +99,17 @@ export async function updateResort(resortId: string, input: ResortFormInput) {
 
   const parsed = resortFormSchema.safeParse(input);
   if (!parsed.success) {
-    return { ok: false as const, error: parsed.error.issues[0]?.message ?? "Буруу өгөгдөл" };
+    return { ok: false as const, error: await getValidationMessage(parsed.error) };
   }
   const data = parsed.data;
   const slug =
     data.name === existing.name ? existing.slug : await uniqueSlug(data.name, resortId);
-  const translations = await resolveResortTranslations(data, existing);
+  const [translations, images] = await Promise.all([
+    resolveResortTranslations(data, existing),
+    copyImagesToCloudinary(data.imageUrls),
+  ]);
 
-  await prisma.resortImage.deleteMany({ where: { resortId } });
-  await prisma.resortAmenity.deleteMany({ where: { resortId } });
-
+  // One update, so the old images and amenities survive if saving fails.
   await prisma.resort.update({
     where: { id: resortId },
     data: {
@@ -122,13 +129,15 @@ export async function updateResort(resortId: string, input: ResortFormInput) {
       categoryId: data.categoryId || null,
       locationId: data.locationId || null,
       images: {
-        create: data.imageUrls.map((url, i) => ({
+        deleteMany: {},
+        create: images.urls.map((url, i) => ({
           url,
           order: i,
           isCover: i === 0,
         })),
       },
       amenities: {
+        deleteMany: {},
         create: data.amenitySlugs.map((slug) => ({
           amenity: { connect: { slug } },
         })),
@@ -142,6 +151,7 @@ export async function updateResort(resortId: string, input: ResortFormInput) {
     ok: true as const,
     slug,
     translated: Object.values(translations).every(Boolean),
+    imagesNotCopied: images.failed,
   };
 }
 

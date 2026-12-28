@@ -40,9 +40,9 @@ export function SearchBar({
   compact = false,
   glass = false,
   initialLocationSlug = "",
-  initialGuests = 2,
-  initialDuration = 2,
-  initialBudget = 500000,
+  initialGuests,
+  initialDuration,
+  initialBudget,
   initialLandscape = "",
 }: Props) {
   const t = useTranslations("SearchBar");
@@ -56,9 +56,10 @@ export function SearchBar({
   const router = useRouter();
   const [locationSlug, setLocationSlug] = useState<string>(initialLocationSlug);
   const [landscape, setLandscape] = useState(initialLandscape);
-  const [guests, setGuests] = useState(initialGuests);
-  const [duration, setDuration] = useState(initialDuration);
-  const [budget, setBudget] = useState(initialBudget);
+  // Left empty until the visitor chooses, so a plain search shows every resort.
+  const [guests, setGuests] = useState(initialGuests || undefined);
+  const [duration, setDuration] = useState(initialDuration || undefined);
+  const [budget, setBudget] = useState(initialBudget || undefined);
 
   const selectedLocation = locations.find((loc) => loc.slug === locationSlug);
   const selectedLandscape = LANDSCAPE_OPTIONS.find(
@@ -137,16 +138,19 @@ export function SearchBar({
       <Popover>
         <PopoverTrigger className={fieldClass}>
           <Wallet className="size-4.5 shrink-0 text-muted-foreground" />
-          <span className="truncate text-sm">{budget.toLocaleString("mn-MN")}₮</span>
+          <span className={cn("truncate text-sm", !budget && "text-muted-foreground")}>
+            {budget ? `${budget.toLocaleString("mn-MN")}₮` : t("totalBudget")}
+          </span>
         </PopoverTrigger>
         <PopoverContent className="w-64 space-y-4">
           <div className="space-y-2">
             <label className="text-xs font-medium text-muted-foreground">{t("totalBudget")}</label>
-            <Select value={String(budget)} onValueChange={(value) => setBudget(Number(value))}>
+            <Select value={String(budget ?? "")} onValueChange={(value) => setBudget(Number(value) || undefined)}>
               <SelectTrigger className="w-full">
-                <span>{budget.toLocaleString("mn-MN")}₮</span>
+                <span>{budget ? `${budget.toLocaleString("mn-MN")}₮` : t("any")}</span>
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value="">{t("any")}</SelectItem>
                 {[200000, 500000, 1000000, 2000000, 5000000].map((value) => (
                   <SelectItem key={value} value={String(value)}>{value.toLocaleString("mn-MN")}₮</SelectItem>
                 ))}
@@ -155,11 +159,12 @@ export function SearchBar({
           </div>
           <div className="space-y-2">
             <label className="text-xs font-medium text-muted-foreground">{t("howManyDays")}</label>
-            <Select value={String(duration)} onValueChange={(value) => setDuration(Number(value))}>
+            <Select value={String(duration ?? "")} onValueChange={(value) => setDuration(Number(value) || undefined)}>
               <SelectTrigger className="w-full">
-                <span>{t("days", { count: duration })}</span>
+                <span>{duration ? t("days", { count: duration }) : t("any")}</span>
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value="">{t("any")}</SelectItem>
                 {[1, 2, 3, 5, 7, 10].map((value) => (
                   <SelectItem key={value} value={String(value)}>{t("days", { count: value })}</SelectItem>
                 ))}
@@ -174,7 +179,9 @@ export function SearchBar({
       <Popover>
         <PopoverTrigger className={fieldClass}>
           <Users className="size-4.5 shrink-0 text-muted-foreground" />
-          <span className="truncate text-sm">{t("guestsCount", { count: guests })}</span>
+          <span className={cn("truncate text-sm", !guests && "text-muted-foreground")}>
+            {guests ? t("guestsCount", { count: guests }) : t("guests")}
+          </span>
         </PopoverTrigger>
         <PopoverContent className="w-56">
           <div className="flex items-center justify-between">
@@ -185,19 +192,19 @@ export function SearchBar({
                 variant="outline"
                 size="icon"
                 className="size-7 rounded-full hover:border-emerald-600 hover:bg-emerald-600 hover:text-white"
-                onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                onClick={() => setGuests((g) => (g && g > 1 ? g - 1 : undefined))}
               >
                 <Minus className="size-3.5" />
               </Button>
               <span className="w-4 text-center text-sm font-medium">
-                {guests}
+                {guests ?? 0}
               </span>
               <Button
                 type="button"
                 variant="outline"
                 size="icon"
                 className="size-7 rounded-full hover:border-emerald-600 hover:bg-emerald-600 hover:text-white"
-                onClick={() => setGuests((g) => Math.min(20, g + 1))}
+                onClick={() => setGuests((g) => Math.min(20, (g ?? 0) + 1))}
               >
                 <Plus className="size-3.5" />
               </Button>

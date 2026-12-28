@@ -71,6 +71,24 @@ export type ResortDetailData = NonNullable<
   Awaited<ReturnType<typeof getResortBySlug>>
 >;
 
+const NO_ACCOMMODATIONS = {
+  accommodations: { none: {} },
+} satisfies Prisma.ResortWhereInput;
+
+const NO_PRICE = { priceFrom: 0 } satisfies Prisma.ResortWhereInput;
+
+/**
+ * Resorts whose room or price details aren't entered yet can't be checked
+ * against those filters. They stay in the results, but after the others.
+ */
+function buildUnknown(filters: ResortFilters): Prisma.ResortWhereInput[] {
+  const { guests, budget, priceMax, sort } = filters;
+  return [
+    ...(guests != null ? [NO_ACCOMMODATIONS] : []),
+    ...(budget || priceMax != null || sort === "price_asc" ? [NO_PRICE] : []),
+  ];
+}
+
 function buildWhere(filters: ResortFilters): Prisma.ResortWhereInput {
   const {
     q,
@@ -139,7 +157,12 @@ function buildWhere(filters: ResortFilters): Prisma.ResortWhereInput {
   if (distanceMax != null)
     AND.push({ distanceFromUbKm: { lte: distanceMax } });
   if (guests != null)
-    AND.push({ accommodations: { some: { capacity: { gte: guests } } } });
+    AND.push({
+      OR: [
+        { accommodations: { some: { capacity: { gte: guests } } } },
+        NO_ACCOMMODATIONS,
+      ],
+    });
   if (accommodationTypes?.length)
     AND.push({
       accommodations: {
@@ -177,23 +200,48 @@ function buildOrderBy(sort?: SortOption): Prisma.ResortOrderByWithRelationInput[
 }
 
 export async function getResorts(filters: ResortFilters = {}) {
-  const page = filters.page ?? 1;
   const pageSize = filters.pageSize ?? 12;
   const where = buildWhere(filters);
   const orderBy = buildOrderBy(filters.sort);
+  const unknown = buildUnknown(filters);
 
-  const [items, total] = await Promise.all([
-    prisma.resort.findMany({
-      where,
-      orderBy,
-      include: RESORT_CARD_INCLUDE,
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-    }),
-    prisma.resort.count({ where }),
-  ]);
+  // Groups are listed one after the other, each in the chosen order: first the
+  // resorts with full details, then those matching each "unknown" condition.
+  const groups = [null, ...unknown].map(
+    (condition, i): Prisma.ResortWhereInput => ({
+      AND: [
+        where,
+        ...(condition ? [condition] : []),
+        ...unknown.slice(i).map((later) => ({ NOT: later })),
+      ],
+    })
+  );
+  const counts = await Promise.all(
+    groups.map((group) => prisma.resort.count({ where: group }))
+  );
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  const pageCount = Math.ceil(total / pageSize);
+  // A page past the end shows the last page.
+  const page = Math.min(filters.page ?? 1, Math.max(pageCount, 1));
 
-  return { items, total, page, pageSize, pageCount: Math.ceil(total / pageSize) };
+  const start = (page - 1) * pageSize;
+  const pages = await Promise.all(
+    groups.map((group, i) => {
+      const before = counts.slice(0, i).reduce((sum, count) => sum + count, 0);
+      const from = Math.max(start - before, 0);
+      const to = Math.min(start + pageSize - before, counts[i]);
+      if (to <= from) return [];
+      return prisma.resort.findMany({
+        where: group,
+        orderBy,
+        include: RESORT_CARD_INCLUDE,
+        skip: from,
+        take: to - from,
+      });
+    })
+  );
+
+  return { items: pages.flat(), total, page, pageSize, pageCount };
 }
 
 export async function getResortsForMap(filters: ResortFilters = {}) {

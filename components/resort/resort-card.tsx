@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { MapPin, Navigation } from "lucide-react";
 
+import { ResortImage } from "@/components/resort/resort-image";
 import { RatingStars } from "@/components/resort/rating-stars";
 import { FavoriteButton } from "@/components/resort/favorite-button";
 import { formatKm, formatMNT } from "@/lib/format";
@@ -44,16 +44,13 @@ export function ResortCard({
       className="group flex flex-col overflow-hidden rounded-3xl bg-card transition-all duration-300 ease-out hover:shadow-xl hover:shadow-black/10"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-muted">
-        {cover ? (
-          <Image
-            src={cover}
-            alt={resortName}
-            fill
-            priority={priority}
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : null}
+        <ResortImage
+          src={cover}
+          alt={resortName}
+          priority={priority}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
 
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
           {categoryLabel ? (

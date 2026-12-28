@@ -12,6 +12,8 @@ import {
   type FieldValues,
 } from "react-hook-form"
 
+import { useTranslations } from "next-intl"
+
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 
@@ -135,7 +137,12 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
 
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   const { error, formMessageId } = useFormField()
-  const body = error ? String(error?.message ?? "") : props.children
+  const t = useTranslations("Validation")
+  const message = String(error?.message ?? "")
+  // Our schemas use translation keys; other messages come from Zod itself.
+  const translated =
+    /^\w+$/.test(message) && t.has(message) ? t(message) : message
+  const body = error ? translated : props.children
 
   if (!body) {
     return null

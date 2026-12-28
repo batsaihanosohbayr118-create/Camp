@@ -2,9 +2,11 @@
 
 import crypto from "node:crypto";
 import { headers } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import bcrypt from "bcryptjs";
 
 import { prisma } from "@/lib/db/prisma";
+import { getValidationMessage } from "@/lib/validation-message";
 import {
   forgotPasswordSchema,
   resetPasswordSchema,
@@ -14,11 +16,12 @@ import { RATE_LIMITS, consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const TOKEN_TTL_MS = 60 * 60 * 1000;
 
-export async function requestPasswordReset(email: string) {
-  const parsed = forgotPasswordSchema.safeParse({ email });
+export async function requestPasswordReset(emailInput: string) {
+  const parsed = forgotPasswordSchema.safeParse({ email: emailInput });
   if (!parsed.success) {
     return { ok: false as const, error: "INVALID_EMAIL" as const };
   }
+  const { email } = parsed.data;
 
   // Checked before the lookup, so it doesn't reveal whether the email is registered.
   const ip = getClientIp(await headers());
@@ -57,7 +60,7 @@ export async function resetPassword(
 ) {
   const parsed = resetPasswordSchema.safeParse({ password });
   if (!parsed.success) {
-    return { ok: false as const, error: parsed.error.issues[0]?.message };
+    return { ok: false as const, error: await getValidationMessage(parsed.error) };
   }
 
   const record = await prisma.verificationToken.findUnique({
@@ -65,7 +68,7 @@ export async function resetPassword(
   });
 
   if (!record || record.expires < new Date()) {
-    return { ok: false as const, error: "Холбоосны хугацаа дууссан байна." };
+    return { ok: false as const, error: (await getTranslations("Validation"))("linkExpired") };
   }
 
   const hashed = await bcrypt.hash(password, 10);

@@ -7,7 +7,12 @@ const globalForPrisma = globalThis as unknown as {
 
 function createPrismaClient() {
   const adapter = new PrismaPg({
-    connectionString: process.env.DATABASE_URL,
+    // pg already treats these modes as verify-full; naming it keeps the strict
+    // certificate check after pg changes their meaning, and avoids its warning.
+    connectionString: process.env.DATABASE_URL?.replace(
+      /([?&]sslmode=)(?:prefer|require|verify-ca)(?=&|$)/,
+      "$1verify-full"
+    ),
     // Local development uses the remote database, where opening a connection
     // takes seconds, so keep idle ones instead of dropping them after 10s.
     ...(process.env.NODE_ENV !== "production"

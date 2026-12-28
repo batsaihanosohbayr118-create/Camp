@@ -131,6 +131,9 @@ export function AccommodationManager({
       if (result.ok) {
         toast.success(t("added"));
         if (!result.translated) toast.warning(t("translationFailed"));
+        if (result.imagesNotCopied > 0) {
+          toast.warning(t("imagesNotCopied", { count: result.imagesNotCopied }));
+        }
         resetForm();
         router.refresh();
       } else {

@@ -53,16 +53,13 @@ export default async function ProfilePage() {
   const initials = (user.name ?? user.email ?? "?").slice(0, 1).toUpperCase();
   const memberSince = user.createdAt.getFullYear();
 
+  // Optional fields don't count towards a complete profile.
   const profileFields = [
     user.firstName,
     user.lastName,
     user.phone,
     user.nationality,
     user.address,
-    user.allergies,
-    user.favoriteFoods,
-    user.dietaryRestrictions,
-    user.travelInterests,
   ];
   const filled = profileFields.filter((v) => v && v.trim()).length;
   const completion = Math.round((filled / profileFields.length) * 100);

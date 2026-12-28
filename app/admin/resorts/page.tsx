@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Plus, TreePine } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { prisma } from "@/lib/db/prisma";
+import { ResortImage } from "@/components/resort/resort-image";
 import { Button } from "@/components/ui/button";
 import { RatingStars } from "@/components/resort/rating-stars";
 import { ResortStatusBadge } from "@/components/admin/resort-status-badge";
@@ -49,15 +49,12 @@ export default async function AdminResortsPage() {
               className="group min-w-[92%] shrink-0 snap-center overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5 first:ml-[4%] last:mr-[4%] sm:min-w-0 sm:shrink sm:first:ml-0 sm:last:mr-0"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
-                {resort.images[0] && (
-                  <Image
-                    src={resort.images[0].url}
-                    alt={resort.name}
-                    fill
-                    sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                )}
+                <ResortImage
+                  src={resort.images[0]?.url}
+                  alt={resort.name}
+                  sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
                 <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
                   <ResortStatusBadge status={resort.status} />
                   <ResortRowActions resortId={resort.id} featured={resort.featured} />

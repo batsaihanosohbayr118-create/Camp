@@ -6,7 +6,7 @@ const LEAKED_PASSWORD = "Password123!";
 
 /** Reads ADMIN_EMAIL and ADMIN_PASSWORD from the environment, throwing if either is unusable. */
 export function readAdminCredentials() {
-  const email = process.env.ADMIN_EMAIL?.trim();
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
 
   if (!email || !password) {

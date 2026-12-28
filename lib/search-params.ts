@@ -1,4 +1,5 @@
 import type { ResortFilters, SortOption } from "@/lib/data/resorts";
+import { AccommodationType } from "@/lib/generated/prisma/enums";
 
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
@@ -9,6 +10,19 @@ function first(v: string | string[] | undefined) {
 function list(v: string | string[] | undefined) {
   if (!v) return [];
   return Array.isArray(v) ? v : v.split(",").filter(Boolean);
+}
+
+const MAX_INT = 2_147_483_647; // largest value the database columns hold
+
+/** A number from the URL, or undefined if it isn't a usable one. */
+function number(v: string | string[] | undefined) {
+  const value = Number(first(v) || NaN);
+  return value >= 0 && value <= MAX_INT ? value : undefined;
+}
+
+function integer(v: string | string[] | undefined) {
+  const value = number(v);
+  return value === undefined ? undefined : Math.floor(value);
 }
 
 const SORT_VALUES: SortOption[] = [
@@ -31,16 +45,16 @@ export function parseResortFilters(params: RawSearchParams): ResortFilters {
     locationSlug: first(params.location) || undefined,
     categorySlug: first(params.category) || undefined,
     landscape: first(params.landscape) || undefined,
-    priceMin: first(params.priceMin) ? Number(params.priceMin) : undefined,
-    priceMax: first(params.priceMax) ? Number(params.priceMax) : undefined,
-    ratingMin: first(params.rating) ? Number(params.rating) : undefined,
-    distanceMax: first(params.distance) ? Number(params.distance) : undefined,
-    guests: first(params.guests) ? Number(params.guests) : undefined,
-    duration: first(params.duration) ? Number(params.duration) : undefined,
-    budget: first(params.budget) ? Number(params.budget) : undefined,
-    accommodationTypes: list(params.type),
+    priceMin: integer(params.priceMin),
+    priceMax: integer(params.priceMax),
+    ratingMin: number(params.rating),
+    distanceMax: number(params.distance),
+    guests: integer(params.guests),
+    duration: integer(params.duration),
+    budget: integer(params.budget),
+    accommodationTypes: list(params.type).filter((type) => type in AccommodationType),
     amenitySlugs: list(params.amenities),
     sort,
-    page: first(params.page) ? Number(params.page) : 1,
+    page: Math.max(1, integer(params.page) ?? 1),
   };
 }
